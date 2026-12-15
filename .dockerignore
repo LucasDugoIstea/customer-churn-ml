@@ -1,0 +1,19 @@
+# Solo entra a la imagen lo que copia el Dockerfile; esto evita mandar al
+# build context cosas pesadas o privadas.
+.git/
+.github/
+.venv/
+.venv-*/
+.env
+.dvc/
+data/
+mlartifacts/
+mlruns/
+mlflow.db
+notebooks/
+reports/
+monitoring/
+tests/
+.pytest_cache/
+**/__pycache__/
+*.pyc

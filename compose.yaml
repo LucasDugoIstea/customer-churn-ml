@@ -1,0 +1,44 @@
+# Stack completo: API + Prometheus + Grafana.
+#
+#   docker compose up -d
+#
+# La API usa la imagen publicada en GHCR. Para usar otra version se cambia
+# APP_VERSION en el .env (por defecto 1.0.0). Con "docker compose up -d --build"
+# se construye local a partir del Dockerfile.
+
+services:
+  api:
+    image: ghcr.io/lucasdugoistea/customer-churn-ml:${APP_VERSION:-1.0.0}
+    build: .
+    container_name: churn-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    container_name: churn-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: churn-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # Solo para uso local: entra sin login como espectador
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
