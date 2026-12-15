@@ -1,0 +1,103 @@
+{
+  "filas_reference": 7043,
+  "filas_current": 100,
+  "dataset_drift": true,
+  "share_drifted_columns": 0.526,
+  "columnas": {
+    "SeniorCitizen": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0092
+    },
+    "PhoneService": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0198
+    },
+    "gender": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0251
+    },
+    "MultipleLines": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0292
+    },
+    "Partner": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0538
+    },
+    "PaymentMethod": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0603
+    },
+    "Dependents": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.062
+    },
+    "Contract": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.0842
+    },
+    "PaperlessBilling": {
+      "drift": false,
+      "test": "Jensen-Shannon distance",
+      "score": 0.099
+    },
+    "DeviceProtection": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1169
+    },
+    "TechSupport": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1176
+    },
+    "InternetService": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1208
+    },
+    "OnlineBackup": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.125
+    },
+    "StreamingTV": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1316
+    },
+    "StreamingMovies": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1361
+    },
+    "OnlineSecurity": {
+      "drift": true,
+      "test": "Jensen-Shannon distance",
+      "score": 0.1557
+    },
+    "TotalCharges": {
+      "drift": true,
+      "test": "Wasserstein distance (normed)",
+      "score": 0.2062
+    },
+    "MonthlyCharges": {
+      "drift": true,
+      "test": "Wasserstein distance (normed)",
+      "score": 0.5026
+    },
+    "tenure": {
+      "drift": true,
+      "test": "Wasserstein distance (normed)",
+      "score": 0.5152
+    }
+  }
+}

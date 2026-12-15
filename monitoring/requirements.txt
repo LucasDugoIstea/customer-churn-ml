@@ -1,0 +1,8 @@
+# Entorno aparte para el reporte de drift. Evidently 0.6.7 es la version que se
+# uso en clase y no anda con el pandas/numpy de la API, por eso va separado.
+# Probado con Python 3.12.
+evidently==0.6.7
+pandas==2.2.2
+numpy<2
+pyyaml==6.0.3
+python-dotenv==1.2.4
