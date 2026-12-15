@@ -29,3 +29,19 @@ def test_alias_inexistente_falla_al_cargar(registered_model):
     """Si el alias no existe, tiene que fallar al cargar, no mas adelante."""
     with pytest.raises(Exception):
         load_model("models:/CustomerChurnModel@no-existe")
+
+
+def test_carga_desde_carpeta_exportada(registered_model, tmp_path):
+    """La imagen de Docker carga el modelo de una carpeta exportada del registry."""
+    import json
+
+    import mlflow
+
+    destino = tmp_path / "production"
+    mlflow.artifacts.download_artifacts(artifact_uri=registered_model["uri"], dst_path=str(destino))
+    with open(destino / "model_info.json", "w", encoding="utf-8") as f:
+        json.dump({"name": "CustomerChurnModel", "version": registered_model["version"]}, f)
+
+    modelo = load_model(str(destino))
+    assert hasattr(modelo.pipeline, "predict_proba")
+    assert modelo.version == registered_model["version"]

@@ -1,0 +1,9 @@
+{
+  "name": "CustomerChurnModel",
+  "version": "1",
+  "alias": "production",
+  "run_id": "0ec3bbb492af489787eff81913963ff4",
+  "run_name": "logistic_C0.1",
+  "git_commit": "f260852e9bbfa151fc2b6fa3461a2897ef5fc1da",
+  "roc_auc": 0.812
+}
