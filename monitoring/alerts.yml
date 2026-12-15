@@ -1,0 +1,29 @@
+groups:
+  - name: churn-api.rules
+    rules:
+      # Servicio caido: Prometheus no puede leer /metrics
+      - alert: ApiCaida
+        expr: up{job="churn-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "La API de churn no responde"
+
+      # Errores del servidor: mas de 5% de los requests con 5xx
+      - alert: ErroresHttp5xx
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Mas del 5% de los requests terminan en error 5xx"
+
+      # Latencia: p95 de la inferencia arriba de 0.5 segundos
+      - alert: LatenciaAlta
+        expr: histogram_quantile(0.95, rate(ml_prediction_latency_seconds_bucket[5m])) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia p95 de /predict mayor a 0.5 s"
