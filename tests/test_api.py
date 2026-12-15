@@ -76,3 +76,16 @@ def test_swagger_documenta_los_endpoints(client):
     assert client.get("/docs").status_code == 200
     paths = client.get("/openapi.json").json()["paths"]
     assert "/predict" in paths and "/health" in paths
+
+
+def test_request_id_vuelve_en_el_header(client, sample_customer):
+    r = client.post("/predict", json=sample_customer)
+    assert r.headers["X-Request-ID"] == r.json()["request_id"]
+
+
+def test_metrics_cuenta_las_predicciones(client, sample_customer):
+    client.post("/predict", json=sample_customer)
+    texto = client.get("/metrics/").text
+    assert "ml_predictions_total" in texto
+    assert "ml_prediction_latency_seconds_bucket" in texto
+    assert 'http_requests_total{endpoint="/predict"' in texto
